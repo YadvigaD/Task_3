@@ -4,7 +4,8 @@ from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
 
 from api.user_api import UserApiClient, UserCredentials
-from data.test_data import BASE_URL, DEFAULT_PASSWORD, DEFAULT_USER_NAME, generate_unique_email
+from data.urls_data import BASE_URL
+from data.user_data import DEFAULT_PASSWORD, DEFAULT_USER_NAME, generate_unique_email
 from locators.common_locators import MainPageLocators
 from pages.login_page import LoginPage
 from pages.main_page import MainPage

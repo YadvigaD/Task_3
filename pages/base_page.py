@@ -116,3 +116,20 @@ class BasePage:
 
     def wait_until(self, condition, timeout=10):
         return WebDriverWait(self.driver, timeout).until(condition)
+
+    def int_text(self, locator):
+        return int(self.text(locator))
+
+    def wait_for_int_value_greater(self, locator, baseline, timeout=20):
+        def _is_greater(_):
+            current = self.int_text(locator)
+            return current > baseline
+
+        self.wait_until(_is_greater, timeout=timeout)
+
+    def wait_for_numeric_text_not_equal(self, locator, forbidden_value, timeout=30):
+        def _is_ready(_):
+            value = self.text(locator)
+            return value.isdigit() and value != forbidden_value
+
+        self.wait_until(_is_ready, timeout=timeout)

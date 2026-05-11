@@ -1,4 +1,3 @@
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as ec
 
 from locators.common_locators import FeedPageLocators
@@ -13,10 +12,16 @@ class FeedPage(BasePage):
         self.click(FeedPageLocators.FIRST_ORDER_CARD)
 
     def total_orders_value(self):
-        return int(self.text(FeedPageLocators.TOTAL_ORDERS_VALUE))
+        return self.int_text(FeedPageLocators.TOTAL_ORDERS_VALUE)
 
     def today_orders_value(self):
-        return int(self.text(FeedPageLocators.TODAY_ORDERS_VALUE))
+        return self.int_text(FeedPageLocators.TODAY_ORDERS_VALUE)
+
+    def wait_total_orders_greater_than(self, baseline, timeout=20):
+        self.wait_for_int_value_greater(FeedPageLocators.TOTAL_ORDERS_VALUE, baseline, timeout=timeout)
+
+    def wait_today_orders_greater_than(self, baseline, timeout=20):
+        self.wait_for_int_value_greater(FeedPageLocators.TODAY_ORDERS_VALUE, baseline, timeout=timeout)
 
     def modal_order_number(self):
         raw = self.text(FeedPageLocators.ORDER_MODAL_NUMBER)
@@ -30,7 +35,7 @@ class FeedPage(BasePage):
         return result
 
     def is_order_in_work(self, order_number):
-        items = self.find_all((By.XPATH, "//p[normalize-space()='В работе:']/following-sibling::ul/li"))
+        items = self.find_all(FeedPageLocators.IN_WORK_ORDER_ITEMS)
         normalized = order_number.lstrip("0")
         for item in items:
             value = item.text.strip().lstrip("0")

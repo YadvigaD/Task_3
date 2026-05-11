@@ -1,5 +1,4 @@
 import allure
-from selenium.webdriver.support.ui import WebDriverWait
 
 from locators.common_locators import CommonLocators, FeedPageLocators
 from pages.account_page import AccountPage
@@ -64,12 +63,7 @@ class TestFeed:
         place_order()
 
         feed_page.open_page()
-        WebDriverWait(driver, 20).until(
-            lambda drv: int(
-                drv.find_element(*FeedPageLocators.TOTAL_ORDERS_VALUE).text.strip()
-            )
-            > before_total
-        )
+        feed_page.wait_total_orders_greater_than(before_total)
         after_total = feed_page.total_orders_value()
 
         assert after_total > before_total
@@ -89,12 +83,7 @@ class TestFeed:
         place_order()
 
         feed_page.open_page()
-        WebDriverWait(driver, 20).until(
-            lambda drv: int(
-                drv.find_element(*FeedPageLocators.TODAY_ORDERS_VALUE).text.strip()
-            )
-            > before_today
-        )
+        feed_page.wait_today_orders_greater_than(before_today)
         after_today = feed_page.today_orders_value()
 
         assert after_today > before_today

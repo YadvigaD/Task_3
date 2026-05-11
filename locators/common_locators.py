@@ -77,6 +77,20 @@ class MainPageLocators:
         "//section[contains(@class,'Modal_modal_opened')]//p[contains(normalize-space(),'идентификатор заказа')]",
     )
 
+    @staticmethod
+    def ingredient_card(ingredient_name):
+        return (
+            By.XPATH,
+            f"//a[contains(@href,'/ingredient/') and .//p[normalize-space()='{ingredient_name}']]",
+        )
+
+    @staticmethod
+    def ingredient_counter(ingredient_name):
+        return (
+            By.XPATH,
+            f"//a[contains(@href,'/ingredient/') and .//p[normalize-space()='{ingredient_name}']]//p[contains(@class,'counter_counter__num')]",
+        )
+
 
 class AccountPageLocators:
     ORDER_HISTORY_LINK = (By.XPATH, "//a[normalize-space()='История заказов']")
@@ -113,6 +127,7 @@ class FeedPageLocators:
         By.CSS_SELECTOR,
         "section[class*='Modal_modal_opened'] p.text_type_digits-default",
     )
+    IN_WORK_ORDER_ITEMS = (By.XPATH, "//p[normalize-space()='В работе:']/following-sibling::ul/li")
 
     @staticmethod
     def in_work_order_item(order_number):
